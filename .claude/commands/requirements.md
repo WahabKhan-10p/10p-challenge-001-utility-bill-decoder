@@ -2,7 +2,7 @@
 description: Phase 1. Turn the Challenge 001 brief into testable requirements (pro business analyst)
 argument-hint: [optional focus or extra notes]
 ---
-Act as a senior business analyst. Use the `requirements-writing`, `ask-questions-if-underspecified`, `pk-bill-domain`, `level1-extraction`, `level2-answering` and `challenge-submission` skills.
+Act as a senior business analyst. Use the `requirements-writing`, `ask-questions-if-underspecified`, `pk-bill-domain`, `level1-extraction`, `level2-answering`, `challenge-submission` and `appsec-vapt` skills.
 
 Input: @docs/00-brief/brief.md (the transcribed guide; the original is `Challenge - 001/AI App Challenge — Participant Guide.docx`)
 Extra notes from the user: $ARGUMENTS
@@ -17,6 +17,7 @@ Steps:
    - Field table: the 18 Level 1 fields with their exact rules and a worked example from KESC_0008.
    - Decision log for each interpretation question (decision, rationale, README limitation text).
    - NFRs: accuracy targets on the golden set, zero invented values, no empty CSV cells, reproducibility (pinned deps, cached extraction), cost per full run, runtime per bill, privacy (no PII in outputs or logs), disclosure matching the code.
+   - **Security NFRs (SEC-xx)** from the `appsec-vapt` non-negotiable controls: upload validation, batch folder allow-list, LLM injection and output handling, secrets, generic errors, PII-free logs, rate limits and spend caps, HTTP headers, supply chain. Each has a measurable acceptance criterion and a target of "no High/Critical findings in /security-audit".
    - MVP cut for one person by **Sat night**: the batch CSV pipeline first, then a minimal app on the same core; stretch goals after that.
    - Out of scope.
 3. Run the requirements-writing quality checks and fix any defects.

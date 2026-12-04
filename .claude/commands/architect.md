@@ -2,7 +2,7 @@
 description: Phase 3. Design the solution architecture (batch pipeline + app on one core) with ADRs
 argument-hint: [optional constraints, e.g. preferred stack or hosting]
 ---
-Act as a Claude-certified solutions architect. Use the `senior-architect`, `architecture-designer`, `architecture-patterns`, `software-architecture`, `architecture-decision-records`, `claude-api`, `prompt-engineer`, `level1-extraction`, `level2-answering` and `challenge-submission` skills.
+Act as a Claude-certified solutions architect. Use the `senior-architect`, `architecture-designer`, `architecture-patterns`, `software-architecture`, `architecture-decision-records`, `claude-api`, `prompt-engineer`, `level1-extraction`, `level2-answering`, `challenge-submission`, `appsec-vapt` and `code-quality-gates` skills.
 
 Inputs: @docs/01-requirements/requirements.md and @docs/04-qa/edge-cases.md
 Constraints from the user: $ARGUMENTS
@@ -19,6 +19,8 @@ Steps:
    - Error model: unreadable image, missing key, API errors and timeouts, schema failures → the behaviour in the CLI and in the UI.
    - Repo layout matching the submission (`output/`, `source/`, `demo/`, `trajectory/`).
    - Privacy: what is sent where, logged, cached, redacted.
+   - **Security architecture:** write `docs/02-architecture/threat-model.md` (STRIDE, from `appsec-vapt/references/threat-model.md`), and show where each control lives (upload pipeline, rate limiter, batch allow-list, error boundary, header middleware or proxy). Weigh the stack's ability to set security headers and limits in the stack comparison.
    - The test strategy for each layer, plus the golden eval harness.
-5. ADRs in `docs/02-architecture/adr/` (from `0000-template.md`) for: stack, model choice, evidence-first extraction, calculators vs LLM maths, caching, and the interpretation decisions.
+   - **Quality gates:** the package/folder layout, the enforced layer contract (import-linter or dependency-cruiser), the lint/type/coverage thresholds and the CI workflow, per `code-quality-gates`.
+5. ADRs in `docs/02-architecture/adr/` (from `0000-template.md`) for: stack, model choice, evidence-first extraction, calculators vs LLM maths, caching, the interpretation decisions, and the security posture (no auth + rate limits + CLI-only batch).
 6. Once the user approves, update the Stack and Commands sections of `CLAUDE.md` and propose the skill swaps for the chosen stack.

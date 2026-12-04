@@ -1,7 +1,7 @@
 ---
 description: Phase 9. Final pre-submission verification against the Challenge 001 checklist
 ---
-Use the `verification-before-completion` and `challenge-submission` skills.
+Use the `verification-before-completion`, `challenge-submission`, `appsec-vapt` and `code-quality-gates` skills.
 
 Compare the solution against @docs/00-brief/brief.md (§8–9) and @docs/01-requirements/requirements.md, then fill in `docs/06-submission/checklist.md` with **evidence for every line** (command output, not assertions):
 1. **Fresh clone** into a temp folder → follow the README exactly → the app starts and the CSV command runs. Paste the output.
@@ -9,7 +9,8 @@ Compare the solution against @docs/00-brief/brief.md (§8–9) and @docs/01-requ
 3. README: runtime, pinned deps, exact commands, AI usage (models/APIs/services + coding tools, with "none" where unused) **matching the code** (grep the imports and model IDs), design decisions, limitations.
 4. `.env.example` lists every env var read by the code. `git ls-files` shows no `.env`. A secret scan is clean.
 5. Trajectory: `trajectory/` contains the runtime logs, the prompts and the exported coding-agent transcripts, all scanned for secrets.
-6. Tests, lint and type-check pass, with the output shown. Every "Must" FR has evidence.
+6. `/quality-gate` passes in full (format, lint, strict types, complexity, layer contract, dead code, coverage thresholds, security lint, deps), CI is green on the default branch, and the output is shown. Every "Must" FR has evidence.
 7. Demo ≤ 3 min covers the required steps (if included). The repo is public, or the ZIP was opened and checked.
-8. Time check against Sun 06/12/2026 23:59 PKT.
+8. `docs/04-qa/security-report.md` exists from a `/security-audit` run on the final code, with the verdict VAPT-ready (0 Critical/High); gitleaks is clean on the full history.
+9. Time check against Sun 06/12/2026 23:59 PKT.
 List anything missing. Don't claim it's ready if anything fails.

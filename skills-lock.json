@@ -1,0 +1,333 @@
+{
+  "skills": {
+    "api-design-principles": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "cd8889e86d651fbc7ec5f1cdf1920cdc0fa6bd2ca6ca01b8d93e9d2f6b54c7a6",
+      "installMode": "copy",
+      "skillPath": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "architecture-decision-records": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "91ce0d21af91eb510f2deabda57e95bb84584593a2e1ea8a873122d2a582357f",
+      "installMode": "copy",
+      "skillPath": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "architecture-designer": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "425f974f7b0758a7356b5d9cc34a63c05e1ff64ec7477922b590330047b6b164",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/architecture-designer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "architecture-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "bfd02e3b52c08838d3a93ac17def96318a41a00f77798f162bfb78669d38e713",
+      "installMode": "copy",
+      "skillPath": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ask-questions-if-underspecified": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "f852d5e51f2cca835575f53515265f981b52b7f7f87bef72256163061e42cc1f",
+      "installMode": "copy",
+      "skillPath": "skills/ask-questions-if-underspecified/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "installMode": "copy",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "claude-api": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "33ab4e8a1a2e9721cc55530e4ae66c025bd704b53c9c59999bb679e86d1790e2",
+      "installMode": "copy",
+      "skillPath": "skills/claude-api/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "clean-code": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "12447e66c9334fa608ab29b45ea8076770590d1ccbf2ee705c24cdf24496643d",
+      "installMode": "copy",
+      "skillPath": "skills/clean-code/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "code-reviewer": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "14086fec0d8ea0ad7f4d50b95e2eb541f110044c6c0299eb8369e3ff090e7c86",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/code-reviewer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "e2e-testing-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "4cbd1f5464140eceee76fb75df11e3a30a4d6b3386bfc51af062688aaa425d92",
+      "installMode": "copy",
+      "skillPath": "plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "improve-codebase-architecture": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "2f20ba957b6993cbb90025326ed34bbd59220fb913f4759e89114b984ecb542a",
+      "installMode": "copy",
+      "skillPath": "skills/improve-codebase-architecture/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "interaction-design": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "584caf0ce8817a4b93ec9d253d3d36e67d2ea3d137764653652caba89002c47d",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/interaction-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "llm-evaluation": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "3986d5cdb5f5e240b16555d5d94c7759f741432b3c0595c0833a3c4ba31613dc",
+      "installMode": "copy",
+      "skillPath": "plugins/llm-application-dev/skills/llm-evaluation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nextjs-developer": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "732d79148fea92c7b849a5f14bb088b9dbefbba2f50c7ea5ce77f63f93346632",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/nextjs-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "playwright-expert": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "67294267fc99f9a14b7ba05e404f7cdb1963162bf1503907313140d83a53b5ef",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/playwright-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "prompt-engineer": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "9dd4ee7ff67b52368e0cf0fa1073122d3583adc0aaffc4d5337a7820e1d39980",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/prompt-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "property-based-testing": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "5bc85e59a81ef7dd079342a1ab4952e13806c6c74586eb8b0de0eb2983697bcb",
+      "installMode": "copy",
+      "skillPath": "skills/property-based-testing/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "react-expert": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "c5c8da33d4fb7510e958243a551a431a9874290f981f32420e012b4908f502cd",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/react-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "requirements-writing": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "7503c79413d6e69da65ba93a68415f77b8df47ccd5249145dc52288d16816fed",
+      "installMode": "copy",
+      "skillPath": "skills/requirements-writing/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "responsive-design": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "3ff2c1acd7067b5fbd30dc370364054f7d470d26e288cf3d454fed457478cdc0",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "secure-code-guardian": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "4213ef4ccfa7377fe09138b6cbf675d5b5ce097a699564690571826e7ffee9f9",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/secure-code-guardian/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-architect": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "7bf4b9bb57aace49e1097daf7cc4d1497acbf999f8ccf628ecf87244100073f3",
+      "installMode": "copy",
+      "skillPath": "skills/senior-architect/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "sharp-edges": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "0541f26b19e7359b3758ff87478797dcadd0db82e337b13a4074165ebcad9e6a",
+      "installMode": "copy",
+      "skillPath": "skills/sharp-edges/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "software-architecture": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "4ff0d64a71935d2f1676f67d06902891dbed80d20c989a352264f0b29d6c734b",
+      "installMode": "copy",
+      "skillPath": "skills/software-architecture/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "installMode": "copy",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "installMode": "copy",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-master": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "bf10202cf35eec68cddeb1061a0f2812ec6542a7813fb88f6dfbe72aba9194a1",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/test-master/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "testing-qa": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "7479f4886706edb0f2e1c50eaca29f1483c5823127140cd5a0aebc328ff062b3",
+      "installMode": "copy",
+      "skillPath": "skills/testing-qa/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "typescript-pro": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "computedHash": "e5edf4070c505fcf299724cd78fed9f5d09f7610773c3918d3db04cc362ec7c3",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/typescript-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "ui-states": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "f2637cc4f930c9a1fccdca01de33a7311f0db2a14054f255d1303fe26299cb7d",
+      "installMode": "copy",
+      "skillPath": "skills/ui-states/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "ui-ux-designer": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "1b30bd6d4abd780d37c4b2b072bd43cbe0d8d87ce5c94a7700986edebcd49e0b",
+      "installMode": "copy",
+      "skillPath": "skills/ui-ux-designer/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f",
+      "computedHash": "b4f1a766c13496140a75cae913925c22398f393cf068de5aba80c30f526ae327",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ux-audit": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "a39bf96400290689160e25c4fd9cd0a601cddd5bb49e2743c6005e67c1a04300",
+      "installMode": "copy",
+      "skillPath": "skills/ux-audit/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "ux-copy": {
+      "commit": "00a4cf931d73804619de50f776cf406a85a77844",
+      "computedHash": "7ba32be7c46a111a584768cda4d23036b72e67fe6b3d46d25fca232af89440c1",
+      "installMode": "copy",
+      "skillPath": "skills/ux-copy/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "installMode": "copy",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "installMode": "copy",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "verification-before-completion": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "installMode": "copy",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "writing-plans": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
+      "installMode": "copy",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

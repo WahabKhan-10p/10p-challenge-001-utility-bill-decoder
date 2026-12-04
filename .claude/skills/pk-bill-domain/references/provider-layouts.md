@@ -24,3 +24,20 @@ Fill this in during golden-set labelling (`/golden`). One block per training/tes
 - Breakdown: Total Electricity Charges 6102 · Subsidies 3332 · Net Electricity Charges 2770 · Taxes 498 · Current Bill 3267 · Total FPA 267 · Grand Total 3535
 - Urdu note: the FPA (267) is for a prior month; translate it
 - TODO during /golden: decide the charges[] mapping for summary-only breakdowns (see the open question in level1-extraction)
+
+## KESC_0004 (train): KE, net-metered (Customer Type NM)
+- 4 meter rows (Energy Off Peak/Peak, Import Off Peak/Peak) → previous/current reading null per D-03; headline "901 units"
+- Charges include **two** Uniform Quarterly Adjustment lines (-1,442.74 and 61.10) → two separate entries; FCA :Apr-26 354.19
+- Net Metering Benefit -114,640.13 and Outstanding Balance sit below the current-month total → not charges (D-04)
+- All LPS amounts and Amount Due are 0; Previous Dues -91,877.02
+
+## LESCO_0006 (train): LESCO photo, commercial A-2a(04)
+- Taxes printed only as a combined 1,723.51 → taxes [] / total_taxes 1723.51
+- Arrears printed "39411 / 2"; Grand Total 44912 = Current Bill 5501 + 39411 (D-05)
+- LP surcharge 176/351; payable after 45088 / 45263 → 45263
+- History: 12 rows AUG 25–JUL 26 with gaps in the payment column (Q8 evidence)
+
+## LESCO_0001 (test): LESCO clean render
+- Summary breakdown with Total FPA 471. The Urdu note says the FPA is for July 2026 (Q3); subsidy 566
+- After-due labels are garbled ("Till 01--CT"); amounts 8,906 / 9,245 → 9245 (D-06)
+- History table has STATUS "EX" on several months

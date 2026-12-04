@@ -1,0 +1,199 @@
+{
+  "is_electricity_bill": true,
+  "provider": "KE",
+  "tariff": "A1-R",
+  "sanctioned_load": "3",
+  "bill_month": "Sep-26",
+  "reading_date": "04-Sep-26",
+  "issue_date": "08-Sep-2026",
+  "due_date": "22nd Sep 2026",
+  "meter_rows": [
+    {
+      "label": "Energy",
+      "previous_reading": "31850",
+      "current_reading": "32221",
+      "units": "371"
+    }
+  ],
+  "billed_units": "371",
+  "charge_lines": [
+    {
+      "label": "Fixed Charges",
+      "amount": "1,200.00"
+    },
+    {
+      "label": "Variable Upto 400 Units",
+      "amount": "13,526.66"
+    },
+    {
+      "label": "Uniform Quarterly Adjustment",
+      "amount": "-641.64"
+    },
+    {
+      "label": "Uniform Quarterly Adjustment",
+      "amount": "24.86"
+    },
+    {
+      "label": "FCA :Jul-26",
+      "amount": "1,294.54"
+    },
+    {
+      "label": "Additional Surcharge (PHL)",
+      "amount": "1,198.33"
+    }
+  ],
+  "charges_subtotal": "16,602.75",
+  "tax_lines": [
+    {
+      "label": "Electricity Duty",
+      "amount": "231.04"
+    },
+    {
+      "label": "Sales Tax u/s 3(1)*",
+      "amount": "3,030.08"
+    },
+    {
+      "label": "MUCT (KMC)",
+      "amount": "100.00"
+    }
+  ],
+  "taxes_subtotal": "3,361.12",
+  "summary_lines": [],
+  "current_bill": "19,963.87",
+  "arrears": "-0.31",
+  "payable_within_due_date": "19,964",
+  "late_payment_tiers": [
+    {
+      "label": "Till 23-Sep-26-25-Sep-26",
+      "surcharge": "830.14",
+      "payable_amount": "20,795"
+    },
+    {
+      "label": "After 25-Sep-26",
+      "surcharge": "1,660.28",
+      "payable_amount": "21,624"
+    }
+  ],
+  "payable_after_due_date_amounts": [
+    "20,795",
+    "21,624"
+  ],
+  "fpa_reference_month": "Jul-26",
+  "net_metering_signals": [],
+  "usage_history": [
+    {
+      "month": "Sep-25",
+      "units": "344",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Oct-25",
+      "units": "342",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Nov-25",
+      "units": "369",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Dec-25",
+      "units": "171",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jan-26",
+      "units": "135",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Feb-26",
+      "units": "196",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Mar-26",
+      "units": "209",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Apr-26",
+      "units": "290",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "May-26",
+      "units": "412",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jun-26",
+      "units": "838",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jul-26",
+      "units": "629",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Aug-26",
+      "units": "455",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Sep-26",
+      "units": "371",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "06/26",
+      "units": null,
+      "billed_amount": "57,777.49",
+      "payment": "57778.00",
+      "status": null
+    },
+    {
+      "month": "07/26",
+      "units": null,
+      "billed_amount": "37,822.27",
+      "payment": "37822.00",
+      "status": null
+    },
+    {
+      "month": "08/26",
+      "units": null,
+      "billed_amount": "24,552.09",
+      "payment": "24552.00",
+      "status": null
+    }
+  ],
+  "unreadable_fields": [],
+  "notes": null
+}

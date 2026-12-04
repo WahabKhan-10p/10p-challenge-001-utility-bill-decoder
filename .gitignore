@@ -30,3 +30,18 @@ Thumbs.db
 
 # Claude local
 .claude/settings.local.json
+
+# Python tooling
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+*.egg-info/
+source/cache/evidence/*.tmp
+
+# Submission build output and large demo video (uploaded via the ZIP, not committed)
+submission/
+demo/*.mp4
+demo/*.webm
+demo/*.mov
+demo_output/

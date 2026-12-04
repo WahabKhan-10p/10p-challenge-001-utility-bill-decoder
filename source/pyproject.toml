@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bill-decoder"
+version = "0.1.0"
+description = "Utility Bill Decoder for 10Pearls App Challenge 001"
+requires-python = ">=3.14,<3.15"
+
+[project.scripts]
+bill-decoder = "bill_decoder.entrypoints.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests", "scripts"]
+extend-exclude = [".venv", "cache", "trajectory"]
+
+[tool.ruff.lint]
+select = ["E","W","F","I","N","UP","B","C4","C90","SIM","RET","ARG","PTH","ERA","PL","PT","RUF","S","TID","BLE","DTZ","T20"]
+ignore = []
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-branches = 10
+max-returns = 4
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "PLR0913"]   # asserts, literal expectations and fixtures are fine in tests
+"scripts/**" = ["T201", "S603"]               # scripts print reports and run the fixed gate commands
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+python_version = "3.14"
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+exclude = ["\\.venv", "^cache/"]
+
+[[tool.mypy.overrides]]
+module = "bill_decoder.domain.*"
+disallow_any_explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers -m 'not live' --cov=bill_decoder --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=85"
+markers = ["live: calls the real Gemini API (opt-in: pytest -m live)"]
+
+[tool.coverage.run]
+source = ["bill_decoder"]
+omit = ["*/entrypoints/web/*"]   # Streamlit UI is covered by the E2E smoke test, not unit tests
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+
+[tool.importlinter]
+root_package = "bill_decoder"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean architecture layers"
+type = "layers"
+layers = [
+  "bill_decoder.entrypoints",
+  "bill_decoder.adapters",
+  "bill_decoder.application",
+  "bill_decoder.ports",
+  "bill_decoder.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain is pure"
+type = "forbidden"
+source_modules = ["bill_decoder.domain"]
+forbidden_modules = ["google", "streamlit", "PIL", "os", "pathlib", "httpx2", "requests"]
+
+[[tool.importlinter.contracts]]
+name = "Application does no I/O"
+type = "forbidden"
+source_modules = ["bill_decoder.application", "bill_decoder.ports"]
+forbidden_modules = ["google", "streamlit", "PIL", "os"]
+
+[tool.vulture]
+paths = ["src"]
+min_confidence = 80
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

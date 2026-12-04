@@ -1,0 +1,12 @@
+[server]
+maxUploadSize = 10          # MB, matches the image preparer's limit (SEC-01)
+enableXsrfProtection = true
+headless = true
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = false    # users see friendly messages, never stack traces (FR-ERR-04)
+toolbarMode = "minimal"

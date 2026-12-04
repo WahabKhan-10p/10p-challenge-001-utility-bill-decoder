@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for approval** (phase 1) |
+| Status | **Approved** 2026-12-04 (the user said "start building"; D-02 and D-10…D-22 accepted as proposed) |
 | Source | `Challenge - 001/AI App Challenge — Participant Guide.docx` → [brief](../00-brief/brief.md). §-numbers below refer to the guide |
 | Scope rule | **Build exactly what the guide requires, at the highest quality. Nothing else.** Anything not traceable to a guide section or an assessment area is out of scope (§9 of this spec) |
 | Deadline | Sun 06/12/2026 23:59 PKT. Safety-net submission Sat night |
@@ -72,7 +72,7 @@ Produce a solution that, given KE/LESCO/IESCO bill images, generates `level1.csv
 | FR-L2-04 | Estimates shall be labelled "estimate" and state the method. | Must | Q10, Q11, Q12 (and Q7 when partial) contain "estimate" and the method |
 | FR-L2-05 | When required data isn't on the bill, the answer shall say so and shall not guess. | Must | E.g. KE payment history beyond 3 months |
 | FR-L2-06 | When a question is ambiguous, the answer shall state the interpretation used, or give both when they differ. | Must | Per the decisions in §6 |
-| FR-L2-07 | Answers shall be in English, with no personal identifiers, month names spelled out ("July 2025") and amounts as "PKR 1,234.56". | Must | Style tests |
+| FR-L2-07 | Answers shall be in English, with no personal identifiers, month names spelled out ("July 2025") and amounts always with 2 decimals as "PKR 1,234.56" / "PKR 20.00" (guide §6.2 samples). | Must | Style tests |
 | FR-L2-08 | Each answer shall lead with the direct answer, then the evidence, then any caveat, in 1–4 sentences. | Should | Rubric review |
 | FR-L2-Q1…Q12 | The calculators are specified in §6 (D-10…D-21). | Must | Golden answers for the 5 training bills |
 
@@ -88,7 +88,7 @@ Produce a solution that, given KE/LESCO/IESCO bill images, generates `level1.csv
 ### 4.5 Error handling (guide §7.1 "handle errors clearly")
 | ID | Requirement | Pri | Acceptance criteria |
 |---|---|---|---|
-| FR-ERR-01 | If the API key is missing or invalid, the app and the CLI shall show a clear message ("API key missing: set ANTHROPIC_API_KEY in .env") and exit or disable the actions. They shall show no stack trace and never echo the key. | Must | E2E and CLI test |
+| FR-ERR-01 | If the API key is missing or invalid, the app and the CLI shall show a clear message ("API key missing: set GEMINI_API_KEY in .env") and exit or disable the actions. They shall show no stack trace and never echo the key. | Must | E2E and CLI test |
 | FR-ERR-02 | If an image is unreadable, unsupported or not a bill, the app shall say so plainly. | Must | Tests with a corrupt file, a non-image and a 1×1 image |
 | FR-ERR-03 | If the model fails (timeout, rate limit, 5xx, schema-invalid output after one retry), the batch shall continue with the other bills, write a schema-valid all-null JSON and "could not read" answers for the failed bill, and report it. | Must | Fault-injection test; validator still passes |
 | FR-ERR-04 | Users shall see friendly messages; technical details go to logs with a correlation ID. | Must | Review |
@@ -99,12 +99,12 @@ Produce a solution that, given KE/LESCO/IESCO bill images, generates `level1.csv
 | FR-SUB-01 | The repo shall follow the required structure: `output/`, `source/` (README, .env.example, code), `demo/` (optional). | Must | Tree check |
 | FR-SUB-02 | The README shall contain: runtime version, exact pinned dependencies, setup steps, the exact app start command, the exact CSV generation command, an AI usage section (solution models/APIs/services; coding tools; "none" where unused) **matching the code**, key design decisions, and known limitations. | Must | `/submit-check` |
 | FR-SUB-03 | `.env.example` shall list every env var the code reads, with real non-secret values and placeholder keys. | Must | grep of env reads ⊆ .env.example |
-| FR-SUB-04 | The repo shall include the LLM trajectory: the versioned AI API prompts, redacted runtime interaction logs, and the exported coding-agent prompts and transcripts. | Must | `trajectory/` present; secret scan clean |
+| FR-SUB-04 | The repo shall include the LLM trajectory: the versioned AI API prompts, redacted runtime interaction logs, and the exported coding-agent prompts and transcripts. | Must | `source/trajectory/` present; secret scan clean |
 | FR-SUB-05 | A demo video ≤ 3 min shall show the 5 steps of guide §8.6. | Should | Optional per the guide, but encouraged and cheap |
 
-## 5. Field-level reference (worked example KESC_0008, from the guide)
+## 5. Field-level reference (KESC_0008, our reading of the image; the guide shows only `provider`, `tariff`, `sanctioned_load_kw`)
 `provider` KE · `tariff` A1-R · `sanctioned_load_kw` 3 · `bill_month` 2026-04 · `reading_date` 2026-04-03 · `issue_date` 2026-04-07 · `due_date` 2026-04-21 · `previous_reading` 8819 · `current_reading` 8970 · `units_consumed` 151 · `charges` fixed 900, energy 1054, energy 663.51, quarterly_adjustment 52.91, fpa 125.27, surcharge 64.93 · `total_charges` 2860.62 · `taxes` electricity_duty 29.41, gst 520.21, municipal_tax 20 · `total_taxes` 569.62 · `current_bill` 3430.24 · `arrears` -0.53 · `payable_within_due_date` 3430 · `payable_after_due_date` 3716.
-(To be confirmed against the image in `/golden`. Note that "Amount Payable within Due Date" is printed rounded (3,430) and must not be "fixed" to 3430.24.)
+(Not given by the guide: §5.5 shows only the first three keys. To be confirmed against the image in `/golden`. Note that "Amount Payable within Due Date" is printed rounded (3,430) and must not be "fixed" to 3430.24.)
 
 ## 6. Decision log (interpretations: defaults proposed, ⚠ = needs your confirmation)
 **Level 1**

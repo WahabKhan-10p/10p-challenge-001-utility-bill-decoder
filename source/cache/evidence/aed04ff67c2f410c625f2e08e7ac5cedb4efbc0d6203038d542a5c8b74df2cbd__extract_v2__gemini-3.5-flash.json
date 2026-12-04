@@ -1,0 +1,201 @@
+{
+  "is_electricity_bill": true,
+  "provider": "KE",
+  "tariff": "A1-R",
+  "sanctioned_load": "8",
+  "bill_month": "Apr-2026",
+  "reading_date": "01-Apr-26",
+  "issue_date": "06-Apr-2026",
+  "due_date": "20th Apr 2026",
+  "meter_rows": [
+    {
+      "label": "Energy - Off Peak",
+      "previous_reading": "36",
+      "current_reading": "274",
+      "units": "238"
+    },
+    {
+      "label": "Energy - Peak",
+      "previous_reading": "8",
+      "current_reading": "56",
+      "units": "48"
+    }
+  ],
+  "billed_units": "286",
+  "charge_lines": [
+    {
+      "label": "Fixed Charges",
+      "amount": "2,700.00"
+    },
+    {
+      "label": "Variable Off Peak",
+      "amount": "8,218.14"
+    },
+    {
+      "label": "Variable Peak",
+      "amount": "2,248.80"
+    },
+    {
+      "label": "Uniform Quarterly Adjustment",
+      "amount": "100.22"
+    },
+    {
+      "label": "FCA :Feb-26",
+      "amount": "290.39"
+    },
+    {
+      "label": "Additional Surcharge (PHL)",
+      "amount": "923.78"
+    }
+  ],
+  "charges_subtotal": "14,481.33",
+  "tax_lines": [
+    {
+      "label": "Electricity Duty",
+      "amount": "176.72"
+    },
+    {
+      "label": "Sales Tax u/s 3(1)*",
+      "amount": "2,638.45"
+    }
+  ],
+  "taxes_subtotal": "2,815.17",
+  "summary_lines": [],
+  "current_bill": "17,296.50",
+  "arrears": "-0.47",
+  "payable_within_due_date": "17,297",
+  "late_payment_tiers": [
+    {
+      "label": "Till 21-Apr - 23-Apr",
+      "surcharge": "724.07",
+      "payable_amount": "18,022"
+    },
+    {
+      "label": "After 23-Apr",
+      "surcharge": "1,448.13",
+      "payable_amount": "18,745"
+    }
+  ],
+  "payable_after_due_date_amounts": [
+    "18,022",
+    "18,745"
+  ],
+  "fpa_reference_month": "Feb-26",
+  "net_metering_signals": [],
+  "usage_history": [
+    {
+      "month": "Apr-25",
+      "units": "214",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "May-25",
+      "units": "255",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jun-25",
+      "units": "438",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jul-25",
+      "units": "306",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Aug-25",
+      "units": "249",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Sep-25",
+      "units": "274",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Oct-25",
+      "units": "277",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Nov-25",
+      "units": "264",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Dec-25",
+      "units": "227",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Jan-26",
+      "units": "169",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Feb-26",
+      "units": "204",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Mar-26",
+      "units": "185",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "Apr-26",
+      "units": "286",
+      "billed_amount": null,
+      "payment": null,
+      "status": null
+    },
+    {
+      "month": "01/26",
+      "units": null,
+      "billed_amount": "10,059.17",
+      "payment": "10059.00",
+      "status": null
+    },
+    {
+      "month": "02/26",
+      "units": null,
+      "billed_amount": "12,294.67",
+      "payment": "12295.00",
+      "status": null
+    },
+    {
+      "month": "03/26",
+      "units": null,
+      "billed_amount": "12,136.42",
+      "payment": "12136.00",
+      "status": null
+    }
+  ],
+  "unreadable_fields": [],
+  "notes": null
+}

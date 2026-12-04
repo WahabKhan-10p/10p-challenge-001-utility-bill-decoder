@@ -63,7 +63,7 @@ Generic skills:
 - **Verify before claiming done:** run the full gate and the CSV validator, and show the output.
 
 ## Privacy, security and challenge rules (non-negotiable)
-- Allowed: any LLM (we use Claude vision through our own API key) and **local** OCR (Tesseract/PaddleOCR) if it's ever needed. **Prohibited:** invoice or receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense, Mindee…). No cloud OCR either.
+- Allowed: **only the challenge allow-list models** (Claude Haiku 4.5, gemini-3.5-flash, Gemini 3.5 Flash-Lite, gemini-3.1-flash, Gemini 3.1 Flash-Lite, GPT-4.1 mini, GPT-5 mini); any other model in code zeroes AI engineering. We use `gemini-3.5-flash` (extraction) and `gemini-3.5-flash-lite` (phrasing) through a free Google AI Studio key `GEMINI_API_KEY` (ADR 0007); settings enforce the allow-list. Also allowed: and **local** OCR (Tesseract/PaddleOCR) if it's ever needed. **Prohibited:** invoice or receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense, Mindee…). No cloud OCR either.
 - **Every model and service in the code must be listed in the README AI usage section**, and the list must match the code.
 - CSVs are produced only by the solution. **Never hand-edit `output/`.**
 - Never output or log personal identifiers (names, addresses, CNIC, account, reference, consumer or meter numbers). Trajectory logs store image hashes, not image bytes.
@@ -73,8 +73,8 @@ Generic skills:
 
 ## Trajectory (required deliverable; capture it as you go)
 - AI API prompts: versioned files under `source/prompts/`.
-- Runtime LLM history: redacted JSONL per run under `trajectory/runs/`.
-- Coding-agent prompts: export this project's Claude Code transcripts into `trajectory/coding-agent/` before submitting.
+- Runtime LLM history: redacted JSONL per run under `source/trajectory/runs/` (inside source/ so the top level matches guide §8.1: output/, source/, demo/).
+- Coding-agent prompts: export this project's Claude Code transcripts into `source/trajectory/coding-agent/` before submitting.
 
 ## Conventions
 - Docs live in `docs/` under the numbered phase folders. ADRs go in `docs/02-architecture/adr/NNNN-title.md`.

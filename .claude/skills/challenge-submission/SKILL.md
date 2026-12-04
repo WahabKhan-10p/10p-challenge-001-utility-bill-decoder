@@ -12,7 +12,7 @@ Source of truth: `docs/00-brief/brief.md` §8–9. Deadline **Sun 06/12/2026 23:
 /output/level1.csv, level2.csv      ← written ONLY by the solution's batch command
 /source/README.md, .env.example, app + solution code, prompts/, tests/
 /demo/demo.mp4 (≤3 min) or a link in the README
-/trajectory/                         ← LLM interaction history + prompts (see below)
+/source/trajectory/                  ← LLM interaction history (kept in source/ so the top level is exactly output/ source/ demo/)
 ```
 Planning docs (`docs/`) and `.claude/` can stay at the root; they're evidence of the AI design process.
 
@@ -37,8 +37,8 @@ Every variable the code reads (grep for `os.environ`/`process.env`). Real non-se
 
 ## Trajectory and prompts (required by §8.4; set this up on day 1, it can't be reconstructed later)
 - **AI API prompts:** prompts live as versioned files in `source/prompts/`. The code loads them from there, so what's in the repo is what runs.
-- **LLM interaction history (runtime):** the batch run writes `trajectory/runs/<timestamp>/<bill_id>.jsonl` with the prompt version, model, request params, the model's raw response, latency and token usage. **Redact first:** no image bytes (store the SHA-256 instead), no API keys. Bills are already redacted by the organisers, but still never log PII-looking strings the model returns.
-- **Coding-agent prompts:** export the Claude Code session transcripts for this project (`~/.claude/projects/<project-slug>/*.jsonl`) into `trajectory/coding-agent/` at submission time, plus a short `trajectory/README.md` that maps the phases to the sessions. Scan them for secrets before committing.
+- **LLM interaction history (runtime):** the batch run writes `source/trajectory/runs/<timestamp>/<bill_id>.jsonl` with the prompt version, model, request params, the model's raw response, latency and token usage. **Redact first:** no image bytes (store the SHA-256 instead), no API keys. Bills are already redacted by the organisers, but still never log PII-looking strings the model returns.
+- **Coding-agent prompts:** export the Claude Code session transcripts for this project (`~/.claude/projects/<project-slug>/*.jsonl`) into `source/trajectory/coding-agent/` at submission time, plus a short `source/trajectory/README.md` that maps the phases to the sessions. Scan them for secrets before committing.
 
 ## Demo (≤3 min, all text readable)
 Start the app → upload a bill (image visible) → Level 1 details → 2–3 questions → run CSV generation for the test folder → show `output/` and the validator passing.

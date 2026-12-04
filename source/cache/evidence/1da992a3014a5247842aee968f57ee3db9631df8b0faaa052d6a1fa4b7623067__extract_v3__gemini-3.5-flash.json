@@ -1,0 +1,182 @@
+{
+  "is_electricity_bill": true,
+  "provider": "IESCO",
+  "tariff": "A-1A(01)",
+  "sanctioned_load": "4",
+  "bill_month": "SEP 26",
+  "reading_date": "13 SEP 26",
+  "issue_date": "14 SEP 26",
+  "due_date": "24 SEP 26",
+  "meter_rows": [
+    {
+      "label": null,
+      "previous_reading": "3624.46",
+      "current_reading": "3801.12",
+      "units": "177"
+    }
+  ],
+  "billed_units": "177",
+  "charge_lines": [],
+  "charges_subtotal": null,
+  "tax_lines": [],
+  "taxes_subtotal": null,
+  "summary_lines": [
+    {
+      "label": "Total Electricity Charges",
+      "amount": "7711"
+    },
+    {
+      "label": "Subsidies",
+      "amount": "1002"
+    },
+    {
+      "label": "Net Electricity Charges 83.82 %",
+      "amount": "6709"
+    },
+    {
+      "label": "Taxes 16.18 %",
+      "amount": "1295"
+    },
+    {
+      "label": "Current Bill",
+      "amount": "8004"
+    },
+    {
+      "label": "Arrears",
+      "amount": "0"
+    },
+    {
+      "label": "Installment",
+      "amount": "0"
+    },
+    {
+      "label": "Adjustments",
+      "amount": "0"
+    },
+    {
+      "label": "W.E Credit",
+      "amount": "0"
+    },
+    {
+      "label": "Lock Open Credit",
+      "amount": "0"
+    },
+    {
+      "label": "Total FPA",
+      "amount": "599"
+    },
+    {
+      "label": "Grand Total",
+      "amount": "8603"
+    }
+  ],
+  "current_bill": "8004",
+  "arrears": "0",
+  "payable_within_due_date": "8603",
+  "late_payment_tiers": [
+    {
+      "label": "TILL 28-SEP-26",
+      "surcharge": "336",
+      "payable_amount": "8,939"
+    },
+    {
+      "label": "After 28-SEP-26",
+      "surcharge": "671",
+      "payable_amount": "9,274"
+    }
+  ],
+  "payable_after_due_date_amounts": [
+    "8,939",
+    "9,274"
+  ],
+  "fpa_reference_month": "Jul-26",
+  "net_metering_signals": [],
+  "usage_history": [
+    {
+      "month": "Sep25",
+      "units": "172",
+      "billed_amount": "2083",
+      "payment": "2083",
+      "status": "EX"
+    },
+    {
+      "month": "Oct25",
+      "units": "152",
+      "billed_amount": "1822",
+      "payment": "1822",
+      "status": null
+    },
+    {
+      "month": "Nov25",
+      "units": "113",
+      "billed_amount": "1374",
+      "payment": "1374",
+      "status": null
+    },
+    {
+      "month": "Dec25",
+      "units": "139",
+      "billed_amount": "1965",
+      "payment": "1965",
+      "status": null
+    },
+    {
+      "month": "Jan26",
+      "units": "95",
+      "billed_amount": "1285",
+      "payment": "1285",
+      "status": null
+    },
+    {
+      "month": "Feb26",
+      "units": "166",
+      "billed_amount": "2572",
+      "payment": "2572",
+      "status": null
+    },
+    {
+      "month": "Mar26",
+      "units": "119",
+      "billed_amount": "3268",
+      "payment": "3268",
+      "status": null
+    },
+    {
+      "month": "Apr26",
+      "units": "128",
+      "billed_amount": "3516",
+      "payment": "3516",
+      "status": null
+    },
+    {
+      "month": "May26",
+      "units": "122",
+      "billed_amount": "3134",
+      "payment": "0",
+      "status": null
+    },
+    {
+      "month": "Jun26",
+      "units": "188",
+      "billed_amount": "7601",
+      "payment": "7601",
+      "status": null
+    },
+    {
+      "month": "Jul26",
+      "units": "243",
+      "billed_amount": "11684",
+      "payment": "11684",
+      "status": null
+    },
+    {
+      "month": "Aug26",
+      "units": "246",
+      "billed_amount": "11926",
+      "payment": "11926",
+      "status": null
+    }
+  ],
+  "unreadable_fields": [],
+  "notes": null
+}

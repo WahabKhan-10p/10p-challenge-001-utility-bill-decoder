@@ -12,5 +12,42 @@
       "Read(./.env.*)",
       "Read(./samples/real/**)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/source/.venv/Scripts/python\" \"$CLAUDE_PROJECT_DIR/source/scripts/harness.py\" guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/source/.venv/Scripts/python\" \"$CLAUDE_PROJECT_DIR/source/scripts/harness.py\" post-edit",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/source/.venv/Scripts/python\" \"$CLAUDE_PROJECT_DIR/source/scripts/harness.py\" stop",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
   }
 }

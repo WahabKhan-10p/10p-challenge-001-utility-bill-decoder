@@ -23,8 +23,6 @@ class FakePreparer:
 class FakeExtractor:
     """Returns evidence by image bytes; raises ModelUnavailableError for unknown images."""
 
-    cache_namespace = "fake-v1"
-
     def __init__(self, by_bytes: Mapping[bytes, BillEvidence]) -> None:
         self._by_bytes = by_bytes
         self.calls = 0

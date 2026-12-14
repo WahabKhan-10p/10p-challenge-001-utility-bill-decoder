@@ -41,6 +41,7 @@ from bill_decoder.entrypoints.web.presenter import (
 
 MAX_READS_PER_SESSION = 20
 MAX_QUESTIONS_PER_SESSION = 100
+MAX_GENERATES_PER_SESSION = 3
 MISSING_FOLDERS = (
     "The bills or templates folder wasn't found. Set BILLS_DIR and TEMPLATES_DIR in "
     "source/.env (see README), or use the command line."
@@ -180,6 +181,8 @@ def _render_generate(app: App) -> None:
         "output/level2.csv. CLI: python -m bill_decoder generate"
     )
     if not st.sidebar.button("Generate level1.csv and level2.csv"):
+        return
+    if not _within_limit("generates", MAX_GENERATES_PER_SESSION):
         return
     settings = app.settings
     try:

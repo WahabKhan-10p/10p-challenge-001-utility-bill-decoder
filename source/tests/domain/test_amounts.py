@@ -23,6 +23,12 @@ from bill_decoder.domain.amounts import parse_amount, to_json_number
         ("3 kW", Decimal("3")),
         ("Rs.3,716/-", Decimal("3716")),
         ("0", Decimal("0")),
+        ("\u22120.53", Decimal("-0.53")),
+        ("\u20130.53", Decimal("-0.53")),
+        ("\u20140.53", Decimal("-0.53")),
+        ("0.53-", Decimal("-0.53")),
+        ("CR 5", Decimal("-5")),
+        ("Rs. CR 1,200", Decimal("-1200")),
     ],
 )
 def test_parse_amount_handles_printed_formats(raw: str, expected: Decimal) -> None:

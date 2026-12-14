@@ -44,11 +44,6 @@ class GeminiVisionExtractor:
             max_output_tokens=EXTRACTION_MAX_TOKENS,
         )
 
-    @property
-    def cache_namespace(self) -> str:
-        """Prompt version + model."""
-        return f"{self._prompt_version}__{self._model}"
-
     def extract(self, image: PreparedImage, provider_hint: str | None) -> BillEvidence:
         """Transcribe ``image``; retries once if the output doesn't fit the schema."""
         for attempt in range(1, _ATTEMPTS + 1):

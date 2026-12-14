@@ -16,6 +16,7 @@ from bill_decoder.domain.level1 import Level1Bill, provider_from_bill_id
 
 _log = logging.getLogger(__name__)
 
+GENERIC_READ_ERROR = "This bill could not be read."
 Row = list[str]
 ImageLoader = Callable[[], bytes]
 
@@ -97,6 +98,9 @@ class GenerateSubmission:
         except BillDecoderError as error:
             _log.warning("bill %s failed: %s (%s)", bill_id, type(error).__name__, error)
             return BillOutcome(bill_id, None, error.user_message, type(error).__name__)
+        except Exception as error:  # noqa: BLE001  # one bad bill must never abort the whole CSV pair
+            _log.exception("bill %s failed unexpectedly: %s", bill_id, type(error).__name__)
+            return BillOutcome(bill_id, None, GENERIC_READ_ERROR, type(error).__name__)
 
     def _answer_rows(
         self, template: Sequence[Row], outcomes: Mapping[str, BillOutcome]
@@ -117,7 +121,11 @@ class GenerateSubmission:
         outcome = outcomes.get(bill_id)
         if outcome is None or outcome.reading is None:
             return UNREADABLE_ANSWER, "unreadable"
-        answer = self._answer.standard(outcome.reading.context, question_id, question)
+        try:
+            answer = self._answer.standard(outcome.reading.context, question_id, question)
+        except Exception as error:  # noqa: BLE001  # a calculator bug must never leave a CSV cell empty
+            _log.exception("answer %s/%s failed: %s", bill_id, question_id, type(error).__name__)
+            return UNREADABLE_ANSWER, "unreadable"
         return answer.text, answer.source
 
 

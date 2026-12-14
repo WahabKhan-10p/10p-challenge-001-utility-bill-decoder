@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import time
 
 from google import genai
@@ -59,7 +60,8 @@ class GeminiAnswerPhraser:
                 "kind": "phrasing",
                 "model": self._model,
                 "prompt_version": self._prompt_version,
-                "question": question,
+                "question_sha256": hashlib.sha256(question.encode()).hexdigest(),
+                "question_len": len(question),
                 "facts": facts,
                 "output": text,
                 "outcome": outcome,

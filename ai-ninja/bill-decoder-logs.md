@@ -275,3 +275,91 @@ Form fields: Work Domain · Problem Statement · What did you do · AI tool used
 - **Outcome:** The document matches what is built and tested, including the limits. It can be shared with colleagues or a customer who asks about this approach.
 - **Impact:** Project Wide
 - **Evidence:** `docs/07-factory/harness.md`
+
+## 21. Independent read-only security audit of the bill decoder by a separate agent
+
+- **Work Domain:** Engineering
+- **Problem Statement:** I had built the app with the same agent that would review it, which tends to confirm its own work. The challenge targets 0 Critical/High security findings, and an upload app with no login needs uploads, paths, model output and logs checked by someone who did not write the code.
+- **What did you do:** I used Claude Code to run the `security-auditor` agent (read-only: Read, Grep, Glob, Bash) against the whole codebase using the threat model and the appsec-vapt skill.
+  1. It ran `bandit -ll` and `pip-audit` from the project virtualenv.
+  2. It reviewed upload validation, path handling, model-output rendering, error leakage, secrets, the model allow-list, prompt-injection handling, timeouts and logging of PII.
+  3. It reported 7 findings with severity, file and fix: 3 Medium (no global spend cap, requested vs served model naming, committed cache and trajectory with weak PII redaction) and 4 Low.
+  4. I checked the findings against the code before acting, and the line numbers it quoted were unreliable, so I re-verified each claim myself.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Quality, Operational Efficiency
+- **Outcome:** 0 Critical and 0 High findings. bandit reported 0 issues and pip-audit found no known vulnerabilities. Two findings I confirmed (Generate button without a limit, free-text questions logged verbatim) were fixed the same day; the rest are recorded as open in the run record.
+- **Impact:** Project Wide
+- **Evidence:** run record with findings and what I verified, `docs/07-factory/runs/2026-12-14-review-and-fix.md`
+
+## 22. Independent QA pass: requirement-to-test traceability and gap analysis
+
+- **Work Domain:** Engineering
+- **Problem Statement:** The test plan was an empty stub, so there was no record of which requirements the 320 tests actually cover, and the scored CSVs depend on edge cases such as credit amounts, missing history and a failed bill in a batch.
+- **What did you do:** I used Claude Code to run the `qa-evaluator` agent (read-only). It:
+  1. Ran the full suite with coverage and the CSV validator and pasted the real output.
+  2. Built a traceability table mapping each requirement ID to named tests, or marking it uncovered.
+  3. Checked all 33 documented edge cases against the tests.
+  4. Probed the domain code for breakage and reported 10 gaps with file and line.
+  I reproduced the two most serious gaps myself before acting on them.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Quality, Knowledge / Skill Gain
+- **Outcome:** 320 tests passed at 97.89% coverage and the validator passed 6 of 6 checks. The pass named the uncovered items (FR-L1-08, FR-L1-09, FR-APP-04, prompt injection) and found two real defects, which were fixed in the same session; the "targeted re-read" for failed consistency checks is still not implemented.
+- **Impact:** Project Wide
+- **Evidence:** run record `docs/07-factory/runs/2026-12-14-review-and-fix.md`
+
+## 23. Independent architecture and AI-design review
+
+- **Work Domain:** Engineering
+- **Problem Statement:** The design rules that protect the score (the LLM never computes a number, the domain layer stays pure, prompts are versioned, every model call is logged) are easy to erode as code grows, and I had no independent check that they still held.
+- **What did you do:** I used Claude Code to run the `design-reviewer` agent (read-only). It ran import-linter, mypy, ruff and vulture and traced the code against each rule: layer imports, where every Level 2 number comes from, the grounding guard, prompt loading, trajectory logging and README-vs-code consistency. It ranked 7 findings with the smallest fix for each. I verified the three highest against the code and found its line numbers were wrong in places, so I re-checked every claim.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Quality
+- **Outcome:** 3 import-linter contracts kept and 0 broken, no Critical or High findings, and the LLM-never-computes-a-number rule held. It found a dead duplicate method, a Generate flow duplicated between the CLI and the app, and unflagged sign handling for subsidy lines; I fixed the dead code and left the other two as open items.
+- **Impact:** Project Wide
+- **Evidence:** run record `docs/07-factory/runs/2026-12-14-review-and-fix.md`
+
+## 24. Fixed a silent credit-to-charge sign bug and a whole-batch crash risk, test-first
+
+- **Work Domain:** Engineering
+- **Problem Statement:** Two defects threatened the scored CSVs. A Unicode minus, a trailing minus or a "CR" prefix was parsed as a positive amount, so a credit could silently become a charge with no warning. Separately, one unexpected error while reading a bill or computing an answer would abort the whole batch, losing the CSV pair that is the top priority.
+- **What did you do:** I used Claude Code to reproduce both bugs myself, then had the `tdd-builder` agent fix them test-first.
+  1. Wrote failing tests, then changed `parse_amount` so U+2212, en and em dashes, a trailing minus and a CR prefix are negative, while `Rs.3,716/-` stays positive.
+  2. Wrapped bill reading and answer building so an unexpected error falls back to a null bill or the "unreadable" answer, with the traceback logged and a justified lint suppression.
+  3. Added 8 tests: 6 parametrized sign cases and 2 batch-failure tests.
+  4. Required the committed CSVs to stay byte-identical.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Quality, Operational Efficiency
+- **Outcome:** The bugs reproduced before the fix (0.53- gave +0.53) and parse correctly after it (-0.53). I confirmed independently that `level1.csv` regenerates byte-identical to the committed file and that `level2.csv` has the same hash from the original and fixed code, so no scored output changed. The full gate passes 9 of 9 with 330 tests.
+- **Impact:** Project Wide
+- **Evidence:** diff of the fixes and the gate and hash verification output
+
+## 25. Privacy and abuse-limit fixes found by the reviews: question logging, Generate limit, dead code
+
+- **Work Domain:** Engineering
+- **Problem Statement:** The reviews found three problems against the project's own rules. Free-text questions typed into the app were written verbatim to the trajectory log, which is a submitted deliverable and could contain a name or address. The Generate button, unlike reads and questions, had no per-session limit, so one visitor could trigger up to 10 vision calls repeatedly. And a duplicate `cache_namespace` existed that nothing used.
+- **What did you do:** I used Claude Code to verify each finding in the code, then had the `tdd-builder` agent fix them test-first.
+  1. The phrasing trajectory now records `question_sha256` and `question_len` instead of the text, with a test that asserts the text is not present.
+  2. Added `MAX_GENERATES_PER_SESSION = 3` using the existing limit helper, with a Streamlit AppTest.
+  3. Removed the unused `cache_namespace` from the port and the Gemini adapter, and replaced its test with one on the real `extraction_namespace`.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Quality, Cost Reduction
+- **Outcome:** Typed questions no longer reach the logs, Generate is capped at 3 per session, and the dead code is gone. The gate passes 9 of 9 with 330 tests and 97.9% coverage. A global spend cap is still open, because the session limit resets on page refresh.
+- **Impact:** Project Wide
+- **Evidence:** diff of the fixes and the gate and hash verification output
+
+## 26. First end-to-end run of the agent factory: parallel review, triage, build, independent verification
+
+- **Work Domain:** Engineering
+- **Problem Statement:** The harness, the specialist agents and `/factory` had only been written, not run, so I had no proof that the loop of independent review, fix and verification actually works or catches problems an author would miss.
+- **What did you do:** I used Claude Code as the orchestrator to run the loop on the finished bill decoder.
+  1. Ran three read-only reviewer agents in parallel (security, QA, design).
+  2. Triaged their reports myself: I reproduced or read the code for each important finding and discarded line numbers that turned out to be wrong.
+  3. Sent five confirmed defects to the `tdd-builder` agent with a hard rule that the scored CSVs stay byte-identical.
+  4. Re-ran the full gate myself and proved the CSV hashes against the original code in a git worktree.
+  5. Wrote the run record, including what was left open.
+  During step 3 the project's own stop-gate hook blocked the session because the builder's in-progress edits had three lint errors, and they were fixed before the final gate.
+- **AI tool used:** Claude Code
+- **Improvement Types:** Productivity, Quality
+- **Outcome:** The loop found and fixed 5 real defects in one session, using three reviewer agents and one builder, ending with the gate at 9 of 9 and 330 tests. It also showed the limits: reviewers' line numbers were wrong, so every finding needed verification.
+- **Impact:** Project Wide
+- **Evidence:** run record `docs/07-factory/runs/2026-12-14-review-and-fix.md`, harness events log

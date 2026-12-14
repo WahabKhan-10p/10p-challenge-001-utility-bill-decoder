@@ -120,6 +120,21 @@ def test_app_without_challenge_folders_still_works(
     assert any("folder" in error.value.lower() for error in at.sidebar.error)
 
 
+def test_generate_button_is_limited_per_session(
+    offline_env: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TEMPLATES_DIR", str(offline_env / "missing"))
+    monkeypatch.setenv("OUTPUT_DIR", str(offline_env / "out"))
+    at = AppTest.from_file(str(APP), default_timeout=60)
+    at.run()
+    for _ in range(3):  # MAX_GENERATES_PER_SESSION
+        at.sidebar.button[0].click().run()
+    assert not any("session's limit" in w.value for w in at.warning)
+    at.sidebar.button[0].click().run()
+    assert not at.exception
+    assert any("session's limit" in w.value for w in at.warning)
+
+
 def test_corrupt_image_gets_a_friendly_error_not_a_crash(
     offline_env: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

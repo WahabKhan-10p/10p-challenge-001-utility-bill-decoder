@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,6 +14,7 @@ from google.genai import errors, types
 
 from bill_decoder.adapters.gemini_phraser import GeminiAnswerPhraser
 from bill_decoder.adapters.gemini_vision import GeminiVisionExtractor
+from bill_decoder.adapters.settings import Settings
 from bill_decoder.adapters.trajectory_log import JsonlTrajectoryLog
 from bill_decoder.domain.errors import ConfigError, ExtractionSchemaError, ModelUnavailableError
 from bill_decoder.domain.evidence import BillEvidence
@@ -103,8 +105,9 @@ def test_extractor_logs_hash_not_image_bytes(tmp_path: Path) -> None:
     assert "cG5n" not in log_file.read_text(encoding="utf-8")  # base64 of the image bytes
 
 
-def test_extractor_cache_namespace_names_prompt_and_model(tmp_path: Path) -> None:
-    assert _extractor(StubClient([]), tmp_path).cache_namespace == "extract_v1__gemini-3.5-flash"
+def test_settings_namespace_names_prompt_and_model() -> None:
+    settings = Settings(extraction_prompt_version="extract_v1", extraction_model="gemini-3.5-flash")
+    assert settings.extraction_namespace == "extract_v1__gemini-3.5-flash"
 
 
 @pytest.mark.parametrize("bad", ['{"not": "evidence"}', "not json", None])
@@ -165,6 +168,18 @@ def test_phraser_returns_stripped_text(tmp_path: Path) -> None:
     assert "How much?" in sent["contents"]
     assert "PKR 3,430" in sent["contents"]
     assert sent["config"].system_instruction == "prompt"
+
+
+def test_phraser_trajectory_never_stores_the_question_text(tmp_path: Path) -> None:
+    question = "Why is my bill so high, account 1234?"
+    _phraser(StubClient([_response("ok")]), tmp_path).phrase(question, "PKR 3,430")
+    text = next(tmp_path.rglob("*.jsonl")).read_text(encoding="utf-8")
+    event = json.loads(text.splitlines()[-1])
+    assert "question" not in event
+    assert question not in text
+    assert event["question_sha256"] == hashlib.sha256(question.encode()).hexdigest()
+    assert event["question_len"] == len(question)
+    assert event["facts"] == "PKR 3,430"
 
 
 @pytest.mark.parametrize(

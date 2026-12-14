@@ -20,11 +20,6 @@ class ImagePreparer(Protocol):
 class VisionExtractor(Protocol):
     """Transcribes a bill image into BillEvidence."""
 
-    @property
-    def cache_namespace(self) -> str:
-        """Identifies prompt version + model, so cached evidence is keyed correctly."""
-        ...
-
     def extract(self, image: PreparedImage, provider_hint: str | None) -> BillEvidence:
         """Transcribe the image. Raises ModelUnavailableError or ExtractionSchemaError."""
         ...

@@ -213,6 +213,35 @@ def test_one_failed_bill_does_not_stop_the_batch() -> None:
     assert all(c.passed for c in checks), checks
 
 
+def test_unexpected_loader_error_does_not_stop_the_batch() -> None:
+    level1, level2 = _templates(["KESC_0008", "IESCO_0004"])
+
+    def exploding() -> bytes:
+        raise RuntimeError("disk on fire")
+
+    images = {"KESC_0008": lambda: KE_BYTES, "IESCO_0004": exploding}
+    result = GenerateSubmission(_extract(), AnswerQuestion(None), max_workers=2)(
+        level1, level2, images
+    )
+    assert result.failed == ["IESCO_0004"]
+    assert json.loads(result.level1_rows[2][1])["current_bill"] is None
+    checks = validate_submission(level1, result.level1_rows, level2, result.level2_rows)
+    assert all(c.passed for c in checks), checks
+
+
+def test_unexpected_calculator_error_falls_back_to_unreadable_answer() -> None:
+    class ExplodingAnswer:
+        def standard(self, *_args: object) -> object:
+            raise ZeroDivisionError("calculator bug")
+
+    level1, level2 = _templates(["KESC_0008"])
+    result = GenerateSubmission(_extract(), ExplodingAnswer(), max_workers=2)(  # type: ignore[arg-type]  # stub
+        level1, level2, {"KESC_0008": lambda: KE_BYTES}
+    )
+    assert [row[3] for row in result.level2_rows[1:]] == [UNREADABLE_ANSWER] * len(QUESTION_IDS)
+    assert result.answer_sources == {"unreadable": len(QUESTION_IDS)}
+
+
 def test_batch_with_no_key_and_no_cache_raises_config_error() -> None:
     level1, level2 = _templates(["KESC_0008"])
     offline = ExtractBill(FakePreparer(), MemoryCache(), None, "fake-v1")
